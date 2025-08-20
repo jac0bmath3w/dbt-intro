@@ -1,0 +1,22 @@
+name: 'dbt_intro'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_intro'
+
+model-paths: ['models']
+seed-paths: ['seeds']
+
+models:
+    dbt_intro:
+     +materialized: view
+     staging:
+      +materialized: view
+     intermediate:
+      +materialized: table
+     marts:
+      +materialized: table
+
+seeds:
+    dbt_intro: 
+     +quote_columns: false
